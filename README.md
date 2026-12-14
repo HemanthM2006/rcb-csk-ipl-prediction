@@ -99,12 +99,14 @@ The model includes:
 • Train/Test split (80/20)
 • Gradient descent with early stopping
 
-Evaluation metrics (example):
+Evaluation metrics (from the run saved in the notebook, on 5 test matches):
 
-Accuracy  ≈ 60%
+Accuracy  = 40% (2 of 5 matches correct)
 Precision ≈ 0.33
-Recall    ≈ 0.50
-F1 Score  ≈ 0.40
+Recall    = 0.50
+F1 Score  = 0.40
+
+The data is shuffled without a fixed seed, so each run splits the matches differently and these numbers change from run to run.
 
 ---
 
@@ -125,7 +127,7 @@ The model shows **inconsistent performance**, which is expected due to the follo
 → The model does not have enough data to learn strong patterns
 
 • **High variance due to small test size (~5 samples)**
-→ Even one wrong prediction changes accuracy drastically (e.g., 60% → 40%)
+→ Each test match is worth 20% of the accuracy, so one prediction more or less right moves it between 40% and 60%
 
 • **Limited feature set**
 → Only basic match details are used (city, teams, toss, venue)
